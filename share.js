@@ -48,7 +48,8 @@ const Sharing=(()=>{
  }
  function forget(){
   try{localStorage.removeItem(slot)}catch{}
-  location.replace(url);location.reload()
+  history.replaceState(null,'',url)
+  location.reload()
  }
  async function snapshot(db){
   const stream=new Blob([JSON.stringify(db)]).stream().pipeThrough(new CompressionStream('gzip'))
@@ -78,4 +79,3 @@ const Sharing=(()=>{
   get admin(){return url+'#owner='+owner},
   share:enabled=>rpc('share',null,enabled?secret():null)}
 })()
-
