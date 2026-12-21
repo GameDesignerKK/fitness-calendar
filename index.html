@@ -6,22 +6,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#dff6ff">
 <title>南极动迹 · 健身日历</title>
-<link rel="icon" href="logo.svg?v=polar1">
-<link rel="stylesheet" href="style.css?v=polar1">
-<script defer src="core.js?v=polar1"></script>
-<script defer src="ice.js?v=polar1"></script>
-<script defer src="config.js?v=polar1"></script>
-<script defer src="share.js?v=polar2"></script>
-<script defer src="app.js?v=polar1"></script>
+<link rel="icon" href="logo.svg?v=isle1">
+<link rel="stylesheet" href="style.css?v=isle1">
+<script defer src="core.js?v=isle1"></script>
+<script defer src="ice.js?v=isle1"></script>
+<script defer src="config.js?v=isle1"></script>
+<script defer src="share.js?v=isle1"></script>
+<link rel="stylesheet" href="island.css?v=1">
+<script defer src="island-core.js?v=1"></script>
+<script defer src="island.js?v=1"></script>
+<script defer src="app.js?v=isle1"></script>
 </head>
 <body>
 <div class="ocean" aria-hidden="true"></div>
 <header><div class="wrap bar">
-<a href="#" class="brand"><img src="logo.svg?v=polar1" alt="">南极动迹 <i>FITLOG</i></a>
+<a href="#" class="brand"><img src="logo.svg?v=isle1" alt="">南极动迹 <i>FITLOG</i></a>
 <nav><button data-act="calendar">训练日历</button><button data-act="stats">月度统计</button></nav>
 <button data-act="backup" class="backup" aria-label="数据管理"></button>
 </div></header>
 <main class="wrap" id="main"></main>
+<div id="island" hidden>
+ <div class="departure"><button data-game="down"><img src="chick.svg" alt="">前往鱼鹅岛 <span>⌄</span></button></div>
+ <section class="bay" aria-labelledby="islandName">
+  <div class="islandBar">
+   <button class="wallet" data-game="info"><img src="coin.svg" alt=""><span>南极币</span><b id="coins">…</b></button>
+   <div class="islandTitle"><h2 id="islandName">鱼鹅岛</h2><span id="mode"></span></div>
+   <button data-game="shop" class="shop"><svg viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 4h18l1 5q-2 5-5 1-2 4-5 0-3 4-5 0-3 4-5-1zM9 21v-6h6v6"/></svg>南极商城</button>
+  </div>
+  <div class="glints" aria-hidden="true"></div>
+  <div class="raft">
+    <img class="iceBase" alt="" src="floe.svg">
+    <div class="penguin"><div class="shade"></div><img alt="帝企鹅宝宝" src="chick.svg"></div>
+    <div class="nets"></div>
+  </div>
+  <div class="care">
+   <div id="islandNote" role="status"></div>
+   <div class="careBox">
+    <div class="vit"><div>饱食度 <b id="points">… / 20</b></div><div class="meter"><i></i></div></div>
+    <div class="supply"><img src="krill.svg" alt="磷虾"><b id="stock">…</b></div>
+    <button class="feed" data-game="feed" disabled>喂一只</button>
+   </div>
+   <button class="return" data-game="up">⌃　返回训练日历</button>
+  </div>
+ </section>
+</div>
+<dialog id="market" aria-labelledby="marketTitle"></dialog>
 <dialog id="modal" aria-labelledby="heading"></dialog>
 <div id="toast" role="status"></div>
 <noscript>请开启 JavaScript 使用健身日历。</noscript>

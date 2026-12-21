@@ -1,0 +1,30 @@
+<svg viewBox="0 0 1600 950" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#92e5f8"/><stop offset=".45" stop-color="#4ac3ed"/><stop offset="1" stop-color="#269cde"/></linearGradient>
+<linearGradient id="ray" x2="0" y2="1"><stop stop-color="#a0ffeb" stop-opacity="0"/><stop offset="1" stop-color="#b3fff5" stop-opacity=".8"/></linearGradient>
+<pattern id="waves" width="334" height="181" patternUnits="userSpaceOnUse"><path d="M30 40q17-5 56 0-40 6-56 0m83 87 55-3 37 4-40 3zm99-76 85-3-31 6zm49 111 31-4 25 4z" fill="#defcff" opacity=".4"/><path d="m78 81 65-6 49 5-44 3zm145 10 31-3 24 3-21 2zM17 159l35-4 22 5z" fill="#1d99d1" opacity=".22"/></pattern>
+<g id="ice"><path fill="#47acd9" d="M0 27 52 5 151 13 195 36 84 54Z"/><path d="m0 18 73-12 119 9-11 19-102 12L5 32z" fill="#a1def7"/><path d="M95 34 192 15 181 34 79 46z" fill="#76c4f0"/><path fill="white" d="M0 18 72 0l83 5 37 10-89 20Z"/></g>
+</defs>
+<path d="M0 0h1040C740 45 480 285 0 235Z" fill="url(#ray)"/>
+<path d="M155 0h1445v88C1160 263 888-39 155 179Z" fill="url(#ray)" opacity=".6"/>
+<g fill="#fff" opacity=".77">
+<path d="M0 205q46-30 106-22 48-47 113-16 72-16 127 34l166 6H0zm923 68 131-12 57 4 94-12 84 24zM1224 148l104-11q42-29 102-9 38-49 99-14 36-15 71-4v38zM333 283l105-12 40 7 115 7z"/>
+</g>
+<g stroke="#448cb1" stroke-linecap="round" stroke-width="4" fill="none"><path d="M495 202q14 0 23 11 4-11 20-13m-81 35q9 0 16 7 4-8 15-8m23-61q10 0 17 7 6-9 15-10"/></g>
+<path d="m0 321 270-27 95 56 110-42 86 40 57-9 65 29 54-9 80 11 119-33 46 7 56-37 93 41 80-53 169 46 160-85v191H0z" fill="#b1ddf3"/>
+<path d="m321 350 154-42 86 40-73-25-15 9-19-8zm575 1 40-14 46 7 56-37 93 41-88-24-25 11-6-5-32 20z" fill="#eefbff"/>
+<path fill="#7ac1e9" d="M0 177 107 267 246 216 363 327 411 308 467 345 621 400H0zm1600-3-94 75-67-22-158 110-44-11-121 67 484 6z"/>
+<path fill="#d8f3ff" d="M0 177 107 267 246 216 363 327 411 308 467 345 621 400H462l-55-60-20 8-52-22-68 18-64-85-94 47-50-33-59 15zm1276 190 163-140-56 83-47 20 23 6 71-16 75-70 95-76-19 153z"/>
+<path fill="white" d="m0 177 107 90-65-19-18-19-24 9zm107 90 139-51 99 94-77-54-23 4-23-11-19 10-30 1zm1174 70 158-110 67 22 94-75-39 59-23 1-54 44-40-26-34 17-32 25-17-4z"/>
+<path d="M0 325 111 307 177 331 260 319 370 374 536 388 616 401H0zm1600-60-103 43-45 4-64 44-150 15-109 27 471 3z" fill="#55abdc"/>
+<path fill="#e8fbff" d="M0 293 72 313 103 352 255 333 348 375 532 385 670 404H0zm1600 34-74 3-135 43-103-4-208 32h520Z"/>
+<path fill="url(#sea)" d="M0 394h1600v556H0z"/>
+<path fill="#edffff" d="M0 394h655L0 427zm1600-1h-490l490 28zM333 437l325-23 454 15-281 7z"/>
+<path fill="url(#waves)" d="M0 408h1600v542H0z"/>
+<path d="M0 443q240 20 400 7T870 455 1600 449M0 674q249-39 475 4t548 0 577-10" stroke="#b3fbff" stroke-width="4" opacity=".5" fill="none"/>
+<use href="#ice" transform="translate(-60 448) scale(1.6)"/><use href="#ice" transform="translate(322 454) scale(.57)"/>
+<use href="#ice" transform="translate(1190 468) scale(.72)"/><use href="#ice" transform="translate(1366 423) scale(1.5)"/>
+<use href="#ice" transform="translate(199 617) scale(.76)"/><use href="#ice" transform="translate(1300 604) scale(1.08)"/>
+<use href="#ice" transform="translate(45 800) scale(2.1)"/><use href="#ice" transform="translate(1400 757) scale(2.8)"/>
+<use href="#ice" transform="translate(1174 899) scale(.69)"/><use href="#ice" transform="translate(420 738) scale(.36)"/>
+</svg>

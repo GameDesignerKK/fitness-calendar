@@ -26,6 +26,7 @@ const {readOnly,cloud}=Sharing
 let connected=false,saving=false
 function blocked(reason){
  connected=false
+ Island.hide()
  $('.backup').hidden=true
  $('#main').innerHTML=`<section class="panel blocked"><h2>南极动迹</h2><p>${esc(reason)}</p>${btn('reload','重新加载','primary')}${readOnly?'':btn('forget','返回本机日历','light')}</section>`
 }
@@ -86,7 +87,7 @@ async function manageShare(action){
   }
   if(action==='revoke'){await Sharing.share(false);backup();return}
   if(!Sharing.link)await Sharing.share(true)
-  displayLink(Sharing.link,'只读分享链接','可以把它发给你的帝企鹅。持链接者可以看到全部记录和备注，不能修改。你可以随时停用这个链接。')
+  displayLink(Sharing.link,'鱼鹅岛共享链接','可以把它发给你的帝企鹅。持链接者可查看全部训练及备注，不能修改日历，但能一起花币、购买和喂食。你可以随时停用这个链接。')
  }catch(e){$('#error').textContent=cloudError(e)}
  finally{saving=false}
 }
@@ -110,6 +111,7 @@ function toast(msg){
 }
 async function save(next,msg,date){
  if(readOnly||saving)return
+ const reward=IslandRules.earnings(next)-IslandRules.earnings(db)
  if(cloud){
   if(!connected||!check(next,today)){toast('请检查记录或刷新后重试');return}
   saving=true
@@ -137,7 +139,7 @@ async function save(next,msg,date){
  }
  modal.close()
  if(date){selected=date;month=date.slice(0,7);stats=false}
- render();toast(msg)
+ render();toast(msg+(reward>0?' · 南极币 +'+reward:reward<0?' · 南极币 '+reward:''))
 }
 function dialog(title,body){
  modal.innerHTML=`<div class="head"><h2 id="heading">${title}</h2><button aria-label="关闭" data-act="close">${icon('close')}</button></div>${body}<p id="error" role="alert"></p>`
@@ -145,6 +147,7 @@ function dialog(title,body){
  modal.scrollTop=0
 }
 function render(){
+ Island.show(db,locked)
  $('nav').innerHTML=btn('calendar',icon('calendar')+'训练日历',stats?'':'active')+btn('stats',icon('stats')+'月度统计',stats?'active':'')
  $('.backup').hidden=readOnly
  $('.backup').innerHTML=icon('data')+'<span>'+(cloud?'云端 · ':'')+'数据管理</span>'
@@ -153,7 +156,7 @@ function render(){
  $('#main').innerHTML=(locked?'<p class="warn">无法读取原有记录，已暂停写入。请在数据管理中备份原始数据，检查浏览器存储或导入有效备份。</p>':'')+
  `<section class="toolbar"><div class="month"><h1>${year}年${+m}月</h1>
  <div class="arrows"><button aria-label="上个月" data-act="prev">${icon('left')}</button><button aria-label="下个月" data-act="next">${icon('right')}</button></div>
- ${btn('today',stats?'本月':'今天','light')}</div>${readOnly?'<span class="reader">'+(cloud?'云端 · 只读':'只读快照')+'</span>':btn('week',icon('plus')+'制定周计划','primary')}</section>`+
+ ${btn('today',stats?'本月':'今天','light')}</div>${readOnly?'<span class="reader">'+(cloud?'日历只读':'只读快照')+'</span>':btn('week',icon('plus')+'制定周计划','primary')}</section>`+
  (stats?report(s):`<div class="grid"><section class="panel calendar"><div class="days">${Array.from(week,w=>'<div>周'+w+'</div>').join('')}</div>
  ${calendar()}<div class="legend">${['已打卡','已计划','未达成','已改期'].map((x,i)=>`<span class="c${i}">${x}</span>`).join('')}</div></section>
  <aside>${details(selected)}${overview(s)}</aside></div>`)
@@ -179,7 +182,7 @@ function details(d){
  const a=log(d),p=plan(d),r=a||p,missed=p&&!a&&d<today
  const moves=db.moves.filter(m=>m.from===d)
  let actions=''
- if(readOnly)actions='<span class="hint">'+(cloud?'云端只读 · 每分钟刷新':'只读快照 · 不会自动更新')+'</span>'
+ if(readOnly)actions='<span class="hint">'+(cloud?'日历只读 · 可共同养企鹅':'只读快照 · 不会自动更新')+'</span>'
  else if(a) actions=btn('record',icon('edit')+'编辑打卡','dark',d)
  else {
   if(d<=today)actions+=btn('quick',icon('check')+(d===today?'一键打卡':'补打卡'),'dark',d)
@@ -307,8 +310,8 @@ function move(d){
  }
 }
 function backup(){
- const sharing=cloud?`<p class="sub">记录保存在你的 Supabase 中。此浏览器记住了管理权限，初次迁移前的本机记录仍保留。请勿分享管理链接。</p>
- <div class="actions">${btn('share',Sharing.link?'查看只读链接':'生成只读链接','primary')}${Sharing.link?btn('revoke','停用链接','light'):''}</div>
+ const sharing=cloud?`<p class="sub">记录保存在你的 Supabase 中。共享链接可操作鱼鹅岛，包括消费。此浏览器记住了管理权限，初次迁移前的本机记录仍保留。请勿分享管理链接。</p>
+ <div class="actions">${btn('share',Sharing.link?'查看共享链接':'生成共享链接','primary')}${Sharing.link?btn('revoke','停用链接','light'):''}</div>
  <div class="actions">${btn('owner','我的管理链接','text')}${btn('forget','退出云端管理','text')}</div>`:`<p class="sub">当前为本机日历，仅保存在此浏览器。使用私人管理入口开启云端同步。分享快照将包含所有记录及备注，无法撤回。</p>${locked?'':btn('snapshot','生成只读快照','primary')}`
  dialog('数据管理',`${sharing}<h3 class="backupTitle">备份与恢复</h3>
  <div class="actions">${btn('export',icon('down')+'导出备份','dark')}${btn('import',icon('up')+'导入备份','light')}</div><input type="file" id="file" hidden accept=".json,application/json">`)

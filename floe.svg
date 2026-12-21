@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 235">
+<defs><linearGradient id="edge" x2="0" y2="1"><stop stop-color="#b8f4ff"/><stop offset="1" stop-color="#459fe2"/></linearGradient><linearGradient id="top" x2="0" y2=".8"><stop stop-color="#d4f5ff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+<ellipse cx="300" cy="150" rx="295" ry="76" fill="#138bcc" opacity=".46"/>
+<ellipse cx="300" cy="142" rx="298" ry="71" fill="#7fe8ff"/>
+<path fill="url(#edge)" d="m18 82 546-28 21 53-32 46-141 47-233-2-118-38-33-24Z"/>
+<path fill="#3b9cd8" d="m18 82 94 45-51 33-33-24zm161 116 51-60 94 12-38 49zm375-45-61-41 92-5z"/>
+<path fill="#98e6fd" d="m112 127 118 11-51 60zl-51 33 118 38zm212 23 86-14 2 64-126-1zm169-38 70-51-25 58 15 34-141 47z"/>
+<path fill="#effeff" d="m103 31 118-20 55 6 93-9 134 22 61 24 21 53-121 28-140 28-148-12L18 92 14 73Z"/>
+<path fill="url(#top)" d="m103 27 118-20 55 6 93-9 134 22 61 24 20 48-120 28-140 26-148-12L14 73Z"/>
+<path fill="white" d="m26 68 77-41 118-20-63 30-48 2-22 19zm352-60 125 18 61 24-98-10z"/>
+<path fill="#dcf4ff" d="m109 70 81-18-50 22 46 15zm286 31 94-30-39 23-16 1zm-129 30-65-15 94 8 30 13z"/>
+<path d="m46 90 93 35m7 4 18 6m337-9 58-14" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+</svg>

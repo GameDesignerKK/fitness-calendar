@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">
+<title>小帝企鹅</title>
+<style>
+#sleep{display:none}#sleep:target{display:block}#sleep:target~#standing{display:none}
+#walk:target~#standing .footA{animation:step .52s infinite}#walk:target~#standing .footB{animation:step .52s -.26s infinite}
+#walk:target~#standing .wing{animation:flap .52s ease-in-out infinite alternate}
+.head{transform-origin:100px 118px;animation:look 6s infinite ease-in-out}
+.eyes{transform-origin:100px 80px;animation:blink 4.1s infinite}
+.wing{transform-box:fill-box;transform-origin:center top}
+@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.07)}}
+@keyframes look{0%,24%,58%,100%{transform:rotate(0)}32%,48%{transform:rotate(-6deg)}78%{transform:rotate(4deg)}}
+@keyframes flap{to{transform:rotate(14deg)}}
+@keyframes step{0%,60%,100%{transform:translateY(0)}25%{transform:translate(3px,-10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<radialGradient id="coat" cx=".6" cy=".24" r=".83"><stop stop-color="#edf6fa"/><stop offset=".65" stop-color="#c3d4df"/><stop offset="1" stop-color="#8aa6be"/></radialGradient>
+<linearGradient id="cap" x2=".1" y2="1"><stop stop-color="#324967"/><stop offset=".65" stop-color="#192f50"/><stop offset="1" stop-color="#112443"/></linearGradient>
+<g id="face">
+<path d="M29 83C21 16 98 0 137 25q42 19 34 64c-5 33-33 45-69 45-47 0-70-17-73-51Z" fill="url(#cap)"/>
+<path d="M54 42q10-16 36-17" stroke="#506886" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M44 86C39 48 85 37 104 68 126 40 164 52 160 88c-4 25-32 36-57 36-31 0-56-12-59-38Z" fill="#fffdfb"/>
+<ellipse cx="63" cy="98" rx="12" ry="6" fill="#ffa5ad" opacity=".8"/><ellipse cx="147" cy="98" rx="11" ry="6" fill="#ffa5ad" opacity=".8"/>
+<path d="M92 95q13-13 26 0-2 8-13 9-8 0-13-9" fill="#162e47"/><path d="M96 99q10 3 19-1-10 12-19 1" fill="#ffae4b"/>
+</g>
+<g id="eye"><ellipse rx="8.2" ry="10" fill="#10223e"/><circle cx="-2.5" cy="-3.5" r="3.2" fill="white"/><circle cx="3" cy="4" r="1.6" fill="#72badf"/></g>
+</defs>
+<g id="sleep">
+<path d="M5 194q-8-10 25-12l-9-14q-1-6 18-3 8-25 47-24 51 2 61 54-58 14-142-1" fill="url(#coat)"/>
+<path d="M37 183q-12-16 30-26l29 19-50 11Z" fill="#819fbc"/>
+<use href="#face" transform="translate(67 109) scale(.72)"/>
+<path d="M111 168q6 6 13 0m32 0q6 6 13 0" fill="none" stroke="#162940" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="walk"/>
+<g id="standing">
+<path class="footA" fill="#253a5b" d="M58 185q-27 21-7 22l36-2 5-21Z"/>
+<path class="footB" fill="#253a5b" d="m144 185 14 11q8 14-15 11l-27-3-7-20z"/>
+<path fill="url(#coat)" d="M50 97q-23 35-12 70 10 36 64 33 51 2 61-36 6-48-21-74Z"/>
+<path fill="#edf5fa" d="M53 168q-8-28 28-46l19 4 21-6q43 15 26 56-14 21-48 19-34 3-46-27Z"/>
+<path class="wing" d="M50 103Q24 118 17 157q-2 15 13 8 19-13 28-48" fill="#809ab5"/>
+<path class="wing" d="M148 100q27 14 35 58 1 14-16 5-14-11-24-47" fill="#8ca6be"/>
+<g class="head"><path d="M83 24q4-14-8-19 15-1 24 12 6-11 20-9-11 4-11 16z" fill="#324967"/>
+<use href="#face"/><g class="eyes"><use href="#eye" x="76" y="81"/><use href="#eye" x="134" y="81"/></g></g>
+</g></svg>

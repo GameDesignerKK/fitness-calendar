@@ -15,13 +15,13 @@ const Sharing=(()=>{
  function secret(){
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('')
  }
- async function rpc(operation='read',payload=null,new_viewer=null){
+ async function request(endpoint,params){
   const token=readOnly?param.get('view'):owner
   if(!cloudConfig||!valid(token))throw Error('链接无效或云端尚未启用')
-  const response=await fetch(cloudConfig.url+'/rest/v1/rpc/fitlog_access',{
+  const response=await fetch(cloudConfig.url+'/rest/v1/rpc/'+endpoint,{
    method:'POST',cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',
    headers:{apikey:cloudConfig.key,'Content-Type':'application/json'},
-   body:JSON.stringify({token,operation,expected:revision,payload,new_viewer}),
+   body:JSON.stringify({token,...params}),
    signal:AbortSignal.timeout(15000)
   })
   const data=await response.json()
@@ -30,6 +30,10 @@ const Sharing=(()=>{
    if(data.message==='denied')throw Error('链接无效或已停用，请获取新链接。')
    throw Error('无法访问云端，请稍后刷新重试。')
   }
+  return data
+ }
+ async function rpc(operation='read',payload=null,new_viewer=null){
+  const data=await request('fitlog_access',{operation,expected:revision,payload,new_viewer})
   if(data.editing===readOnly||!Number.isInteger(data.revision))throw Error('访问权限不匹配')
   if(data.calendar&&!Fitness.check(data.calendar,Fitness.shift(Fitness.key(new Date()),2)))throw Error('云端记录格式有误')
   if(data.revision<revision)throw Error('记录已更新，请刷新。')
@@ -74,7 +78,7 @@ const Sharing=(()=>{
   if(!Fitness.check(data,Fitness.shift(Fitness.key(new Date()),2)))throw Error()
   return data
  }
- return {cloud,readOnly,rpc,remember,forget,snapshot,unpack,
+ return {island:(action,expected)=>request('fitlog_island',{action,expected}),cloud,readOnly,rpc,remember,forget,snapshot,unpack,
   get link(){return viewer?url+'#view='+viewer:''},
   get admin(){return url+'#owner='+owner},
   share:enabled=>rpc('share',null,enabled?secret():null)}
