@@ -22,8 +22,77 @@ const dow=d=>'周'+week[(day(d).getDay()+6)%7]
 const pretty=d=>label(d)+' '+dow(d)
 const storeKey='fitlog.calendar.v1'
 const modal=$('#modal')
+const {readOnly,cloud}=Sharing
+let connected=false,saving=false
+function blocked(reason){
+ connected=false
+ $('.backup').hidden=true
+ $('#main').innerHTML=`<section class="panel blocked"><h2>南极动迹</h2><p>${esc(reason)}</p>${btn('reload','重新加载','primary')}${readOnly?'':btn('forget','返回本机日历','light')}</section>`
+}
+async function connect(){
+ if(!cloud&&!readOnly){render();return}
+ $('.backup').hidden=true
+ $('#main').innerHTML='<p class="panel blocked">正在读取训练日历…</p>'
+ try{
+  const current=cloud?await Sharing.rpc():await Sharing.unpack()
+  if(!readOnly){
+   if(current===null){
+    if(locked)throw Error('本机记录无法读取，请先返回本机日历备份。')
+    const count=db.logs.length+db.plans.length+db.moves.length
+    if(count&&!confirm('首次开启云端。将当前浏览器的 '+db.plans.length+' 项计划、'+db.logs.length+' 次打卡、改期记录和全部备注同步到你的 Supabase？取消将返回本机日历。')){
+     Sharing.forget();return
+    }
+    await Sharing.rpc('write',db)
+   }else db=current
+   if(!Sharing.remember())toast('浏览器无法记住管理入口，请保留私人入口文件。')
+   raw=JSON.stringify(db);locked=false
+  }else {
+   if(!current)throw Error('共享日历暂不可用')
+   db=current
+  }
+  connected=true
+  render()
+ }catch(e){blocked(cloud?cloudError(e):'快照链接无效，请让分享者重新发送。')}
+}
+function cloudError(e){
+ return e.name==='TypeError'||e.name==='TimeoutError'||e.name==='SyntaxError'?'无法连接云端，请检查网络后重试。':e.message
+}
+async function refreshViewer(){
+ if(!connected||!cloud||!readOnly||document.hidden)return
+ try{const data=await Sharing.rpc();db=data;render()}
+ catch(e){blocked(cloudError(e))}
+}
+function displayLink(link,title,info){
+ dialog(title,`<p class="sub">${info}</p><textarea readonly aria-label="分享地址" rows="3">${esc(link)}</textarea><div class="foot"><button data-act="copy" class="primary">复制链接</button></div>`)
+}
+async function copyLink(){
+ const input=$('dialog textarea')
+ try{await navigator.clipboard.writeText(input.value);modal.close();toast('链接已复制')}
+ catch{input.select();$('#error').textContent='请手动复制上方选中的链接'}
+}
+async function manageShare(action){
+ if(saving)return
+ if(action==='owner'){
+  if(confirm('管理链接允许修改全部记录，仅限本人在可信设备上使用。请勿发给其他人。'))displayLink(Sharing.admin,'私人管理链接','仅供本人使用。请妥善保存，不要转发。')
+  return
+ }
+ if(action==='revoke'&&!confirm('停用后旧链接将无法继续读取记录，已查看的内容无法收回。'))return
+ saving=true
+ try{
+  if(action==='snapshot'){
+   const link=await Sharing.snapshot(db)
+   displayLink(link,'只读快照','链接中包含当前所有记录及备注。任何持链接者都可查看，快照无法撤回，也不会随打卡更新。')
+   return
+  }
+  if(action==='revoke'){await Sharing.share(false);backup();return}
+  if(!Sharing.link)await Sharing.share(true)
+  displayLink(Sharing.link,'只读分享链接','可以把它发给你的帝企鹅。持链接者可以看到全部记录和备注，不能修改。你可以随时停用这个链接。')
+ }catch(e){$('#error').textContent=cloudError(e)}
+ finally{saving=false}
+}
+
 let today=key(new Date()),selected=today,month=today.slice(0,7),stats=false,db=Fitness.blank(),raw=null,locked=false,timer
-try{
+if(!readOnly)try{
  raw=localStorage.getItem(storeKey)
  if(raw!==null){
   const saved=JSON.parse(raw)
@@ -39,8 +108,22 @@ function toast(msg){
  $('#toast').textContent=msg; $('#toast').className='visible'
  clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',3800)
 }
-function save(next,msg,date){
- try{
+async function save(next,msg,date){
+ if(readOnly||saving)return
+ if(cloud){
+  if(!connected||!check(next,today)){toast('请检查记录或刷新后重试');return}
+  saving=true
+  document.body.classList.add('saving')
+  try{
+   db=await Sharing.rpc('write',next)
+   raw=JSON.stringify(db)
+  }catch(e){
+   const reason=cloudError(e)+' 请刷新确认保存结果。'
+   if(modal.open)$('#error').textContent=reason
+   else toast(reason)
+   return
+  }finally{saving=false;document.body.classList.remove('saving')}
+ }else try{
   if(localStorage.getItem(storeKey)!==raw) throw Error('conflict')
   const json=JSON.stringify(next)
   if(!check(next,today))throw Error()
@@ -63,13 +146,14 @@ function dialog(title,body){
 }
 function render(){
  $('nav').innerHTML=btn('calendar',icon('calendar')+'训练日历',stats?'':'active')+btn('stats',icon('stats')+'月度统计',stats?'active':'')
- $('.backup').innerHTML=icon('data')+'<span>数据管理</span>'
+ $('.backup').hidden=readOnly
+ $('.backup').innerHTML=icon('data')+'<span>'+(cloud?'云端 · ':'')+'数据管理</span>'
  const s=summary(db,month,today)
  const [year,m]=month.split('-')
  $('#main').innerHTML=(locked?'<p class="warn">无法读取原有记录，已暂停写入。请在数据管理中备份原始数据，检查浏览器存储或导入有效备份。</p>':'')+
  `<section class="toolbar"><div class="month"><h1>${year}年${+m}月</h1>
  <div class="arrows"><button aria-label="上个月" data-act="prev">${icon('left')}</button><button aria-label="下个月" data-act="next">${icon('right')}</button></div>
- ${btn('today',stats?'本月':'今天','light')}</div>${btn('week',icon('plus')+'制定周计划','primary')}</section>`+
+ ${btn('today',stats?'本月':'今天','light')}</div>${readOnly?'<span class="reader">'+(cloud?'云端 · 只读':'只读快照')+'</span>':btn('week',icon('plus')+'制定周计划','primary')}</section>`+
  (stats?report(s):`<div class="grid"><section class="panel calendar"><div class="days">${Array.from(week,w=>'<div>周'+w+'</div>').join('')}</div>
  ${calendar()}<div class="legend">${['已打卡','已计划','未达成','已改期'].map((x,i)=>`<span class="c${i}">${x}</span>`).join('')}</div></section>
  <aside>${details(selected)}${overview(s)}</aside></div>`)
@@ -95,19 +179,20 @@ function details(d){
  const a=log(d),p=plan(d),r=a||p,missed=p&&!a&&d<today
  const moves=db.moves.filter(m=>m.from===d)
  let actions=''
- if(a) actions=btn('record',icon('edit')+'编辑打卡','dark',d)
+ if(readOnly)actions='<span class="hint">'+(cloud?'云端只读 · 每分钟刷新':'只读快照 · 不会自动更新')+'</span>'
+ else if(a) actions=btn('record',icon('edit')+'编辑打卡','dark',d)
  else {
   if(d<=today)actions+=btn('quick',icon('check')+(d===today?'一键打卡':'补打卡'),'dark',d)
   if(p) actions+=btn('move',icon('repeat')+'改期',d<=today?'light':'dark',d)
   else actions+=btn('plan',icon('plus')+'添加计划',d<=today?'light':'dark',d)
  }
- return `<section class="panel detail"><div class="scene"><div class="date"><span>${d===today?'今天':dow(d)}</span>${label(d)} ${d===today?dow(d):''}</div>
+ return `<section class="panel detail"><div class="scene" data-sky="${['blue','dawn','aurora'][Math.floor(Date.parse(d)/86400000)%3]}"><div class="date"><span>${d===today?'今天':dow(d)}</span>${label(d)} ${d===today?dow(d):''}</div>
  <h2>${esc(r?.title||(d===today?'今日训练':'当日训练'))}</h2>
  <div class="hint">${r?(a?'已打卡':missed?'未达成':'已计划')+' · '+duration(r):'暂无训练计划'}</div></div>
  <div class="content">${r?.title.length>8?`<p class="notes"><b>${esc(r.title)}</b></p>`:''}${r?.notes?`<p class="notes">${esc(r.notes)}</p>`:''}
  ${moves.map(m=>`<p class="hint">${esc(m.title)} ${m.auto?'已顺延':'已改期'}至 ${label(m.to)}</p>`).join('')}
  <div class="actions">${actions}</div>
- ${p&&!a?btn('plan','编辑计划','text',d):!p&&!a&&d<=today?btn('record','填写打卡详情','text',d):''}
+ ${readOnly?'':p&&!a?btn('plan','编辑计划','text',d):!p&&!a&&d<=today?btn('record','填写打卡详情','text',d):''}
  </div></section>`
 }
 function overview(s){
@@ -222,14 +307,17 @@ function move(d){
  }
 }
 function backup(){
- dialog('数据管理',`<p class="sub">记录仅保存在当前浏览器中，不会上传到 GitHub，也不会自动跨设备同步。清理浏览器数据或更换设备前，请先导出备份。</p>
+ const sharing=cloud?`<p class="sub">记录保存在你的 Supabase 中。此浏览器记住了管理权限，初次迁移前的本机记录仍保留。请勿分享管理链接。</p>
+ <div class="actions">${btn('share',Sharing.link?'查看只读链接':'生成只读链接','primary')}${Sharing.link?btn('revoke','停用链接','light'):''}</div>
+ <div class="actions">${btn('owner','我的管理链接','text')}${btn('forget','退出云端管理','text')}</div>`:`<p class="sub">当前为本机日历，仅保存在此浏览器。使用私人管理入口开启云端同步。分享快照将包含所有记录及备注，无法撤回。</p>${locked?'':btn('snapshot','生成只读快照','primary')}`
+ dialog('数据管理',`${sharing}<h3 class="backupTitle">备份与恢复</h3>
  <div class="actions">${btn('export',icon('down')+'导出备份','dark')}${btn('import',icon('up')+'导入备份','light')}</div><input type="file" id="file" hidden accept=".json,application/json">`)
  $('#file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return
   try{
    const data=JSON.parse(await file.text())
    if(!check(data,today))throw Error()
-   if(confirm('用备份中的 '+data.plans.length+' 项计划和 '+data.logs.length+' 条打卡替换本机全部记录？')) save(data,'备份已恢复',today)
+   if(confirm('用备份中的 '+data.plans.length+' 项计划和 '+data.logs.length+' 条打卡替换'+(cloud?'云端':'本机')+'全部记录？')) save(data,'备份已恢复',today)
   }catch{$('#error').textContent='无法导入，请选择有效的动迹 JSON 备份文件。'}
   e.target.value=''
  }
@@ -241,7 +329,7 @@ function download(){
 }
 function refreshDate(){
  const now=key(new Date())
- if(now===today)return false
+ if(now===today||((readOnly||cloud)&&!connected))return false
  if(selected===today){selected=now;month=now.slice(0,7)}
  today=now;modal.close();render();return true
 }
@@ -249,12 +337,18 @@ document.addEventListener('click',e=>{
  const target=e.target.closest('[data-act],.brand')
  if(!target)return
  e.preventDefault()
- if(refreshDate())return
+ if(saving||refreshDate())return
  const {act='today',date:d}=target.dataset
+ if(act==='reload')return location.reload()
+ if(act==='forget'&&!readOnly){if(confirm('返回本机日历？再次管理云端需要私人管理入口。'))Sharing.forget();return}
+ if(readOnly&&!['calendar','today','stats','prev','next','select'].includes(act))return
+ if((readOnly||cloud)&&!connected)return
  if(locked&&['week','record','quick','move','plan'].includes(act))return backup()
  switch(act){
   case 'close':return modal.close()
   case 'backup':return backup()
+  case 'snapshot':case 'share':case 'owner':case 'revoke':return manageShare(act)
+  case 'copy':return copyLink()
   case 'export':return download()
   case 'import':return $('#file').click()
   case 'week':return weekly()
@@ -277,6 +371,9 @@ document.addEventListener('click',e=>{
  if(act==='select'&&matchMedia('(max-width:800px)').matches) $('.detail').scrollIntoView({block:'nearest',behavior:'smooth'})
 })
 window.addEventListener('focus',refreshDate)
-window.addEventListener('storage',e=>{if((e.key===storeKey||!e.key)&&!modal.open)location.reload()})
+window.addEventListener('storage',e=>{if(!readOnly&&(e.key==='fitlog.owner.v1'||!e.key||(!cloud&&e.key===storeKey&&!modal.open)))location.reload()})
 setInterval(refreshDate,60000)
-render()
+window.addEventListener('hashchange',()=>location.reload())
+window.addEventListener('focus',refreshViewer)
+setInterval(refreshViewer,60000)
+connect()

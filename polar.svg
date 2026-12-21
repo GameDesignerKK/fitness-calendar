@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 245">
+<title>浮冰上的帝企鹅和跃出海面的小鱼</title>
+<style>
+#dawn,#aurora{display:none}#dawn:target,#aurora:target{display:inline}
+#dawn:target~#fish{transform:translate(7px,-10px) rotate(12deg);transform-origin:203px 168px}
+#aurora:target~#fish{transform:translate(-5px,-7px) rotate(-10deg);transform-origin:203px 168px}
+</style>
+<defs>
+<linearGradient id="sky" x2=".5" y2="1"><stop stop-color="#c5edff"/><stop offset="1" stop-color="#f3fcff"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#80ddf8"/><stop offset="1" stop-color="#298dd7"/></linearGradient>
+<linearGradient id="sun" x2="1" y2=".2"><stop stop-color="#dcf6ff"/><stop offset="1" stop-color="#ffcdb9"/></linearGradient>
+<linearGradient id="n" x2="1" y2="0"><stop stop-color="#d8efff"/><stop offset=".45" stop-color="#c0e5ff"/><stop offset="1" stop-color="#3266b0"/></linearGradient>
+<linearGradient id="lights" x2=".3" y2="1"><stop stop-color="#80ffdf" stop-opacity="0"/><stop offset="1" stop-color="#9dffdf"/></linearGradient>
+<linearGradient id="fur" x2=".25" y2="1"><stop stop-color="#ffbe47"/><stop offset=".45" stop-color="#fff5c9"/><stop offset="1" stop-color="white"/></linearGradient>
+<linearGradient id="coat" x2="1" y2=".3"><stop stop-color="#14294f"/><stop offset="1" stop-color="#215183"/></linearGradient>
+<path id="star" d="M0-6Q1 0 5 0Q0 1 0 6Q-1 0-5 0Q0-1 0-6" fill="white"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h400v174H0z"/>
+<circle cx="308" cy="90" r="66" fill="white" opacity=".45"/>
+<circle cx="308" cy="90" r="55" fill="#fffcea"/>
+<g id="dawn">
+<path fill="url(#sun)" d="M0 0h400v174H0z"/>
+<circle cx="247" cy="108" r="52" fill="#fff4d5"/>
+<path fill="#fff" opacity=".58" d="M300 63q19-11 35-5 8-16 32-5 18-4 33 10zm-151 46q21-8 31-4 23-13 45 4z"/>
+</g>
+<g id="aurora">
+<path fill="url(#n)" d="M0 0h400v174H0z"/>
+<path fill="url(#lights)" d="M130 0H400V42Q334 6 256 45T130 82Z"/>
+<path fill="url(#lights)" d="M173 0H400V12Q313 1 275 29T173 56Z"/>
+<path fill="#fffae7" d="M359 36a19 19 0 1 1-22-26 21 21 0 0 0 22 26"/>
+<use href="#star" x="319" y="18"/><use href="#star" x="376" y="46"/><use href="#star" x="234" y="34"/>
+</g>
+<g fill="#fff" opacity=".84"><path d="m0 146 55-11 21 4 28-6 27 5 82-49 16 10 14-6 66 49 48-55 14 9 29-23v101H0Z"/>
+<path d="m128 62 37-6 14 2 22-5 29 9zm195 11 38-8 19 1 20-6v13Z"/></g>
+<path fill="#b4def5" d="m0 151 97-13 17-6 9 5 49-25 23 7 18-30 10 13 8-3 18 20 53 10 55-42 13 15 30-29v104H0Z"/>
+<path fill="#fff" d="m82 146 41-17 14-4 35-13 15 7-16-1-8 8-8-2-31 14zm96-31 35-26 10 13-12-5-6 12-5-5zm137 8 42-36-8 19-5-3-11 11-6-2 47-15 26-24-13 25-3-6-16 15z"/>
+<path fill="#7ec0e6" d="m0 158 42-6 45 1 63-12 50-16 34 8 17-12 26 7 46 13 47-19 30-18v76H0Z"/>
+<path fill="#e5f9ff" d="M0 149q42-8 101 1t123 3l30 12H0ZM327 149l29-14 16 3 28-12v42h-75Z"/>
+<path fill="url(#sea)" d="M0 160h400v85H0z"/>
+<path fill="#e6fbff" d="m0 169 68-4 54 4-83 2zm67 12 64-5 63 3-51 1zm-67 8 60-4 47 3-53 3zm324-25 76 2v3zM95 233l52-5 63 4-63 4z"/>
+<path fill="#b6edff" d="m0 202 48-11 72 10-23 16-73 5-24-9z"/>
+<path fill="#fff" d="m0 201 50-9 70 9-30 8-72 1z"/>
+<path fill="#74c7ef" d="m90 209 30-8-23 16-73 5z"/>
+<path fill="#238bcd" d="m212 213 115-22 73 18v9l-113 17z"/>
+<path fill="#96dbfa" d="m218 192 67-19 115 6v32l-103 14-72-14z"/>
+<path fill="#54b7e8" d="m218 192 50 10 29 23-72-14zm108 10 74-19v28l-87 11z"/>
+<path fill="white" d="m218 192 39-15 80-8 63 10-4 14-96 16z"/>
+<ellipse cx="301" cy="186" rx="55" ry="9" fill="#d2edff"/>
+<!-- Emperor penguin -->
+<g>
+<path fill="#ef922f" d="M275 171q-23 5-21 13 2 4 35 0l9-9zm34 6q-26 6-25 13 2 4 34-2l8-8z"/>
+<path fill="url(#coat)" d="M253 90C230 39 318 15 329 80c4 20 21 40 21 75l10 27-30-1c-42 19-90-6-100-38-8-24 10-39 23-53Z"/>
+<path fill="#fff" d="M271 101q-20 5-27-8-13 9-16 32-6 47 62 56 32 2 36-29 0-43-55-51Z"/>
+<path fill="url(#fur)" d="M247 94q23 7 37-3 10-11 15-8 17 7 16 35l-79 6q1-16 11-30Z"/>
+<path fill="#ffba39" d="M291 77q10-15 17 0 6 15-6 23l-18-8Z"/>
+<path fill="#18345a" d="M258 78q-16 1-36 17 20 0 40-7Z"/>
+<path fill="#ff9e39" d="m223 95 32-9 6 2q-15 7-38 7Z"/>
+<circle cx="270" cy="73" r="6.5" fill="#0b203d"/><circle cx="268" cy="71" r="2.6" fill="white"/>
+<ellipse cx="273" cy="87" rx="8" ry="3.6" fill="#fc93a1"/>
+<path fill="#18355b" d="M317 105c20 2 15 49-25 61-17 5-18-4-7-13q15-12 19-32 3-17 13-16Z"/>
+<path fill="#346799" d="M308 111q8-10 15 3-6-3-10 5c-7 17-12 26-25 33q15-16 20-41Z"/>
+</g>
+<!-- A little fish leaps up to meet her -->
+<g id="fish">
+<path fill="#e1faff" d="M126 205q12-13 26-7-6-14-2-16 8 1 14 14 15-9 25-5l-11 9q15 2 24 7-30-6-76-2Z"/>
+<g transform="rotate(-29 184 167)">
+<path fill="#0079b0" d="m178 155q-3-15 14-13l5 12m-28 10q-20-21-26-12l6 15q-14 25 15 11l9-8Z"/>
+<path fill="#0aa7ce" d="M163 166q28-33 57-7 4 16-21 24-24 4-36-17Z"/>
+<path fill="#90f1ef" d="M166 169q28 7 54-7-4 22-31 21-10-1-23-14Z"/>
+<path fill="#087eb5" d="M191 169q-19 0-13 10 12 4 13-10Z"/>
+<circle cx="205" cy="159" r="4.3" fill="#0d3d63"/><circle cx="204" cy="158" r="1.8" fill="white"/>
+<ellipse cx="203" cy="167" rx="4" ry="2" fill="#ff96ae"/>
+<path d="M209 165q4 5 10-1" fill="none" stroke="#174d68" stroke-width="1.8" stroke-linecap="round"/>
+</g>
+</g>
+<path fill="#ff7192" d="M209 108c-8-12-26 0 1 15 24-21 3-25-1-15Z"/>
+<g fill="white"><circle cx="148" cy="173" r="3"/><circle cx="125" cy="191" r="2"/><circle cx="190" cy="199" r="3"/><circle cx="194" cy="138" r="1.6"/><circle cx="377" cy="62" r="2"/><circle cx="231" cy="53" r="2"/><circle cx="184" cy="37" r="1.5"/></g>
+<use href="#star" x="362" y="83"/><use href="#star" x="210" y="68"/><use href="#star" x="68" y="175"/><use href="#star" x="119" y="221"/>
+<path fill="#ebfcff" d="m0 237 46-9 42 4-18 13H0zm310 8 61-15 29 4v11Z"/>
+</svg>
