@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<title>动迹 · 健身日历</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="#" class="brand"><img src="logo.svg" alt="">动迹 <i>FITLOG</i></a>
+<nav><button data-act="calendar">训练日历</button><button data-act="stats">月度统计</button></nav>
+<button data-act="backup" class="backup" aria-label="数据管理"></button>
+</div></header>
+<main class="wrap" id="main"></main>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<div id="toast" role="status"></div>
+<noscript>请开启 JavaScript 使用健身日历。</noscript>
+</body></html>
